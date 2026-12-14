@@ -208,7 +208,7 @@ function screenRun() {
     const v = p && (p.versions.find((x) => x.version === p.activeVersion) || {});
     body = `<div class="pad overview">
       <div class="card"><h3>${esc(p ? p.name : "프로젝트 없음")}</h3>
-        <div class="kv"><span>종류</span><b>${p ? { shooter: "슈터 게임", dashboard: "관리 도구", landing: "소개 페이지" }[p.kind] : "-"}</b></div>
+        <div class="kv"><span>종류</span><b>${p ? { shooter: "슈터 게임", dashboard: "관리 도구", record: "기록·통계 앱", landing: "소개 페이지" }[p.kind] || "웹 앱" : "-"}</b></div>
         <div class="kv"><span>현재 버전</span><b>${p ? "v" + esc(p.activeVersion || "-") : "-"}</b></div>
         <div class="kv"><span>검수 판정</span><b style="color:${v.review && v.review.passed ? "#34D399" : "#F5A524"}">${esc(v.review ? v.review.verdict : "미검수")}</b></div>
         <div class="kv"><span>버전 수</span><b>${p ? p.versions.length : 0}</b></div>
@@ -532,9 +532,13 @@ async function refresh() {
   const sig = sigOf(st);
   if (sig !== S.sig) {
     S.sig = sig;
-    if (st.project && (!S.proj || S.proj !== st.project.id)) {
-      S.proj = st.project.id;
-      loadProject();
+    if (st.project) {
+      if (!S.proj || S.proj !== st.project.id) { S.proj = st.project.id; S.prevVer = ""; }
+      /* 같은 프로젝트라도 새 버전이 생기면 코드·파일 목록을 다시 읽는다 */
+      if (S.prevVer !== st.project.activeVersion) {
+        S.prevVer = st.project.activeVersion;
+        loadProject();
+      }
     }
     render();
   }

@@ -1,7 +1,7 @@
 {
  "versionCode": 10000,
  "versionName": "1.0.0",
- "webVersion": "1.0.0",
+ "webVersion": "1.0.1",
  "webFiles": [
   "index.html",
   "app.css",
@@ -13,7 +13,7 @@
  "apkReleaseTag": "v1.0.0",
  "apkAsset": "Jproject-v1.0.0.apk",
  "apkSize": 788164,
- "apkSha256": "6b8e4dba5d6bf36844fde6bc2a714bdf1d71624330cb3b6777f64ac236c9eff3",
+ "apkSha256": "32c81ca0acccb40ec86119388362419a244af91ec80280ed314b4e5e7e157740",
  "updated": "2026-12-15",
  "note": "Jproject 자동 업데이트 안내 파일 — 앱이 켜질 때 이 파일을 먼저 읽는다."
 }
